@@ -1,0 +1,36 @@
+- hosts: all
+  become: true
+  tasks:
+    - name: Ensure necessary packages are installed
+      apt:
+        name:
+          - git
+          - curl
+          - python3-pip
+        state: present
+
+    - name: Install Ansible
+      pip:
+        name: ansible
+        state: latest
+
+    - name: Deploy cloud resources
+      include_role:
+        name: cloud_resources
+
+    - name: Configure network settings
+      include_role:
+        name: network_configuration
+
+    - name: Set up monitoring tools
+      include_role:
+        name: monitoring_setup
+
+    - name: Apply security configurations
+      include_role:
+        name: security_hardening
+
+    - name: Clean up temporary files
+      file:
+        path: /tmp/*
+        state: absent

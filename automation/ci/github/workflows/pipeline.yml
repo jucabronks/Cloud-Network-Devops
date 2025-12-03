@@ -1,0 +1,37 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v1
+        with:
+          terraform_version: 1.0.0
+
+      - name: Terraform Init
+        run: terraform init infra/terraform/environments/dev
+
+      - name: Terraform Plan
+        run: terraform plan infra/terraform/environments/dev
+
+      - name: Terraform Apply
+        run: terraform apply -auto-approve infra/terraform/environments/dev
+
+      - name: Run Ansible Playbook
+        run: ansible-playbook infra/ansible/playbooks/site.yml
+
+      - name: Clean up
+        run: terraform destroy -auto-approve infra/terraform/environments/dev

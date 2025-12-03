@@ -1,0 +1,24 @@
+# Grafana configuration for monitoring dashboards
+
+apiVersion: 1
+
+providers:
+  - name: "default"
+    type: "datasource"
+    access: "proxy"
+    url: "http://your-datasource-url"
+    jsonData:
+      tlsSkipVerify: true
+
+dashboards:
+  - name: "Example Dashboard"
+    type: "graph"
+    dataSource: "default"
+    targets:
+      - target: "your_metric_query"
+        refId: "A"
+    xaxis:
+      mode: "time"
+    yaxes:
+      - format: "short"
+      - format: "short"

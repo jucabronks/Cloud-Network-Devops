@@ -1,0 +1,9 @@
+resource "null_resource" "terraform_security_scan" {
+  provisioner "local-exec" {
+    command = "terraform-compliance -f <path_to_your_terraform_files> -p <path_to_your_policy_files>"
+  }
+}
+
+output "scan_results" {
+  value = "${null_resource.terraform_security_scan.*.id}"
+}
